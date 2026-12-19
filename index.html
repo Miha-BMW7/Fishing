@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07150f">
+<title>SILENTLAKE — The Art of Fishing</title>
+
+<style>
+:root {
+  --bg:#07150f;
+  --panel:#10251a;
+  --green:#35d68a;
+  --light:#b5f5d2;
+  --text:#edf8f1;
+  --muted:#91aa9a;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+a { color:inherit; text-decoration:none; }
+
+header {
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  z-index:100;
+  background:rgba(5,18,12,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #244333;
+}
+
+.nav {
+  max-width:1150px;
+  margin:auto;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--green);
+}
+
+nav { display:flex; gap:25px; }
+
+nav a {
+  color:var(--muted);
+  font-size:13px;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--green); }
+
+.menu {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:720px;
+  padding:180px 22px 110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+  linear-gradient(rgba(3,15,9,.55),rgba(4,17,10,.94)),
+  url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85")
+  center/cover;
+}
+
+.hero-content {
+  max-width:850px;
+  animation:heroIn 1.2s ease both;
+}
+
+.eyebrow {
+  color:var(--green);
+  letter-spacing:5px;
+  font-size:12px;
+  margin-bottom:25px;
+}
+
+h1 {
+  font-size:clamp(55px,10vw,110px);
+  letter-spacing:7px;
+  line-height:1;
+  text-shadow:0 0 35px #35d68a55;
+}
+
+.hero p {
+  max-width:600px;
+  margin:28px auto;
+  color:#c0d4c7;
+  line-height:1.8;
+  font-size:17px;
+}
+
+.btn {
+  display:inline-block;
+  padding:15px 28px;
+  border:1px solid var(--green);
+  background:var(--green);
+  color:#07150f;
+  font-weight:bold;
+  border-radius:5px;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn:hover {
+  background:transparent;
+  color:var(--green);
+  box-shadow:0 0 25px #35d68a55;
+  transform:translateY(-3px);
+}
+
+section {
+  max-width:1150px;
+  margin:auto;
+  padding:100px 22px;
+}
+
+.section-head {
+  margin-bottom:45px;
+}
+
+.section-head small {
+  color:var(--green);
+  letter-spacing:4px;
+}
+
+.section-head h2 {
+  font-size:clamp(30px,5vw,45px);
+  margin-top:12px;
+}
+
+.section-head p {
+  color:var(--muted);
+  margin-top:12px;
+  line-height:1.7;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid #254332;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.card:hover {
+  transform:translateY(-9px);
+  border-color:var(--green);
+  box-shadow:0 15px 40px #0008;
+}
+
+.card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  transition:.5s;
+}
+
+.card:hover img { transform:scale(1.05); }
+
+.card-content { padding:23px; }
+
+.card h3 {
+  color:var(--light);
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.card p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+
+.tag {
+  display:inline-block;
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.catalog-tools {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+input,select {
+  padding:14px;
+  background:#10251a;
+  border:1px solid #31513e;
+  color:white;
+  border-radius:5px;
+  font-size:14px;
+}
+
+input { flex:1; min-width:190px; }
+
+select { min-width:150px; }
+
+input:focus,select:focus {
+  outline:1px solid var(--green);
+}
+
+.selector {
+  background:linear-gradient(135deg,#10251a,#163c29);
+  border:1px solid #315b42;
+  padding:35px;
+  border-radius:12px;
+}
+
+.selector h3 {
+  font-size:25px;
+  margin-bottom:15px;
+}
+
+.selector p {
+  color:var(--muted);
+  margin-bottom:20px;
+  line-height:1.7;
+}
+
+.result {
+  margin-top:25px;
+  padding:20px;
+  border-left:3px solid var(--green);
+  background:#07150f;
+  display:none;
+  line-height:1.7;
+}
+
+.tips {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.tip {
+  padding:25px;
+  border:1px solid #254332;
+  border-radius:8px;
+  background:#0c1d14;
+  transition:.3s;
+}
+
+.tip:hover {
+  border-color:var(--green);
+  transform:translateX(5px);
+}
+
+.tip h3 { margin-bottom:10px; color:var(--light); }
+
+.tip p { color:var(--muted); line-height:1.7; }
+
+.about {
+  text-align:center;
+  max-width:750px;
+}
+
+.about p {
+  color:var(--muted);
+  line-height:1.9;
+  margin-top:20px;
+}
+
+footer {
+  padding:35px 20px;
+  text-align:center;
+  border-top:1px solid #254332;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer span { color:var(--green); }
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes heroIn {
+  from { opacity:0; transform:translateY(35px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:750px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    padding:20px;
+    background:#07150f;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  nav.open { display:flex; }
+
+  .menu { display:block; }
+
+  .grid { grid-template-columns:1fr; }
+
+  .tips { grid-template-columns:1fr; }
+
+  .hero { min-height:650px; }
+
+  section { padding:75px 18px; }
+
+  .selector { padding:23px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#home">SILENTLAKE</a>
+    <nav id="navigation">
+      <a href="#fish">Рыбы</a>
+      <a href="#bait">Наживки</a>
+      <a href="#selector">Подбор</a>
+      <a href="#tips">Советы</a>
+      <a href="#about">О проекте</a>
+    </nav>
+    <button class="menu" id="menuButton" aria-label="Открыть меню">☰</button>
+  </div>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE ART OF FISHING</div>
+    <h1>SILENT<br>LAKE</h1>
+    <p>
+      Тишина природы, спокойствие воды и искусство рыбалки.
+      Узнай, какую наживку выбрать и где искать свою следующую добычу.
+    </p>
+    <a class="btn" href="#fish">ИССЛЕДОВАТЬ</a>
+  </div>
+</div>
+
+<section id="fish">
+  <div class="section-head reveal">
+    <small>FISH GUIDE</small>
+    <h2>Обитатели водоёмов</h2>
+    <p>Познакомься с популярными видами пресноводных рыб.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=700&q=80" alt="Карп">
+      <div class="card-content">
+        <span class="tag">01 / CARP</span>
+        <h3>Карп</h3>
+        <p>Популярная рыба, которую часто ловят на кукурузу, бойлы и тесто.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1535392432937-a27c36ec07b5?auto=format&fit=crop&w=700&q=80" alt="Щука">
+      <div class="card-content">
+        <span class="tag">02 / PIKE</span>
+        <h3>Щука</h3>
+        <p>Хищная рыба. Для её ловли используют искусственные приманки.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <img src="https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=700&q=80" alt="Окунь">
+      <div class="card-content">
+        <span class="tag">03 / PERCH</span>
+        <h3>Окунь</h3>
+        <p>Полосатый хищник, который может клевать на червя и небольшие приманки.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="bait">
+  <div class="section-head reveal">
+    <small>BAIT COLLECTION</small>
+    <h2>Каталог наживок</h2>
+    <p>Выбирай наживку в зависимости от рыбы и условий водоёма.</p>
+  </div>
+
+  <div class="catalog-tools reveal">
+    <input id="search" type="search" placeholder="Поиск наживки...">
+    <select id="filter">
+      <option value="all">Все категории</option>
+      <option value="natural">Натуральные</option>
+      <option value="artificial">Искусственные</option>
+    </select>
+  </div>
+
+  <div class="grid" id="baitGrid"></div>
+</section>
+
+<section id="selector">
+  <div class="section-head reveal">
+    <small>SMART FISHING</small>
+    <h2>Подбор наживки</h2>
+    <p>Выбери рыбу и посмотри, какие наживки можно попробовать.</p>
+  </div>
+
+  <div class="selector reveal">
+    <h3>Что собираемся ловить?</h3>
+    <p>Выбери один из вариантов ниже.</p>
+    <select id="fishSelect">
+      <option value="">Выбрать рыбу</option>
+      <option value="Карп">Карп</option>
+      <option value="Щука">Щука</option>
+      <option value="Окунь">Окунь</option>
+      <option value="Лещ">Лещ</option>
+      <option value="Карась">Карась</option>
+    </select>
+    <button class="btn" id="findBait">ПОДОБРАТЬ</button>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="section-head reveal">
+    <small>FISHING KNOWLEDGE</small>
+    <h2>Советы рыболову</h2>
+    <p>Несколько простых правил для приятной рыбалки.</p>
+  </div>
+
+  <div class="tips">
+    <div class="tip reveal">
+      <h3>01. Изучи водоём</h3>
+      <p>Учитывай глубину, растительность, погоду и особенности места.</p>
+    </div>
+    <div class="tip reveal">
+      <h3>02. Подбирай наживку</h3>
+      <p>Разные рыбы предпочитают разные виды приманок и насадок.</p>
+    </div>
+    <div class="tip reveal">
+      <h3>03. Будь терпеливым</h3>
+      <p>Рыбалка требует спокойствия, внимания и наблюдательности.</p>
+    </div>
+    <div class="tip reveal">
+      <h3>04. Береги природу</h3>
+      <p>Убирай за собой мусор и соблюдай местные правила рыболовства.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about reveal">
+    <div class="section-head">
+      <small>ABOUT SILENTLAKE</small>
+      <h2>Больше, чем рыбалка</h2>
+    </div>
+    <p>
+      SILENTLAKE — пространство для тех, кто ценит природу,
+      спокойствие и рыболовное мастерство.
+      Здесь собраны полезные сведения о рыбах, наживках
+      и основах рыбалки.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 <span>SILENTLAKE</span> — THE ART OF FISHING</p>
+  <p style="margin-top:10px">Respect Nature. Enjoy The Silence.</p>
+</footer>
+
+<script>
+const baits = [
+  {name:"Червь",type:"natural",fish:"Карп, окунь, лещ, карась",desc:"Универсальная натуральная наживка."},
+  {name:"Кукуруза",type:"natural",fish:"Карп, карась",desc:"Популярная растительная насадка."},
+  {name:"Тесто",type:"natural",fish:"Карась, карп",desc:"Простая насадка для мирной рыбы."},
+  {name:"Опарыш",type:"natural",fish:"Окунь, лещ, карась",desc:"Небольшая наживка животного происхождения."},
+  {name:"Бойлы",type:"natural",fish:"Карп",desc:"Специальные шарики для карповой ловли."},
+  {name:"Силиконовая приманка",type:"artificial",fish:"Щука, окунь",desc:"Искусственная приманка для хищной рыбы."},
+  {name:"Воблер",type:"artificial",fish:"Щука, окунь",desc:"Имитация небольшой рыбки."},
+  {name:"Блесна",type:"artificial",fish:"Щука, окунь",desc:"Металлическая искусственная приманка."}
+];
+
+const recommendations = {
+  "Карп":"Кукуруза, бойлы, червь или тесто.",
+  "Щука":"Воблер, блесна или силиконовая приманка.",
+  "Окунь":"Червь, опарыш или небольшая силиконовая приманка.",
+  "Лещ":"Червь, опарыш или растительные насадки.",
+  "Карась":"Червь, опарыш, кукуруза или тесто."
+};
+
+const baitGrid = document.getElementById("baitGrid");
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+
+function renderBaits() {
+  const query = search.value.toLowerCase().trim();
+  const category = filter.value;
+
+  const filtered = baits.filter(bait =>
+    bait.name.toLowerCase().includes(query) &&
+    (category === "all" || bait.type === category)
+  );
+
+  baitGrid.innerHTML = "";
+
+  if (!filtered.length) {
+    baitGrid.innerHTML = "<p>Ничего не найдено.</p>";
+    return;
+  }
+
+  filtered.forEach((bait,index) => {
+    const card = document.createElement("article");
+    card.className = "card reveal";
+    card.style.transitionDelay = `${index * 70}ms`;
+
+    card.innerHTML = `
+      <div class="card-content">
+        <span class="tag">${bait.type === "natural" ? "NATURAL BAIT" : "ARTIFICIAL BAIT"}</span>
+        <h3>${bait.name}</h3>
+        <p>${bait.desc}</p>
+        <p style="margin-top:15px"><strong>Для:</strong> ${bait.fish}</p>
+      </div>
+    `;
+
+    baitGrid.appendChild(card);
+    observer.observe(card);
+  });
+}
+
+search.addEventListener("input",renderBaits);
+filter.addEventListener("change",renderBaits);
+
+document.getElementById("findBait").addEventListener("click",() => {
+  const fish = document.getElementById("fishSelect").value;
+  const result = document.getElementById("result");
+
+  if (!fish) {
+    result.style.display = "block";
+    result.textContent = "Сначала выбери рыбу.";
+    return;
+  }
+
+  result.style.display = "block";
+  result.innerHTML = `<strong>${fish}:</strong><br>${recommendations[fish]}`;
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
+
+menuButton.addEventListener("click",() => {
+  navigation.classList.toggle("open");
+  menuButton.textContent = navigation.classList.contains("open") ? "✕" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click",() => {
+    navigation.classList.remove("open");
+    menuButton.textContent = "☰";
+  });
+});
+
+renderBaits();
+</script>
+
+</body>
+</html>
+
+
+
